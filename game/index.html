@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22163d">
+<title>Lantern Lane — Spot the Difference Night Market</title>
+<meta name="description" content="Two near-identical night-market paintings, four market nights, 5–7 hidden differences each. Find them all before the lanterns dim.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <span class="brand-lantern" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Lane</h1>
+        <p id="level-name">Spot the difference · Night market</p>
+      </div>
+    </div>
+    <div id="counter" role="status" aria-live="polite" aria-label="Differences found">
+      <strong id="found-count">0 / 5</strong>
+      <span id="left-count">5 differences left</span>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Time</label><strong id="clock">2:00</strong></div>
+      <div class="stat"><label>Streak</label><strong id="streak">×1</strong></div>
+    </div>
+    <nav class="actions" aria-label="Game actions">
+      <button id="hint-btn" type="button" title="Flicker a ring around one hidden difference (H)">Hint <kbd>H</kbd><small>−150 points</small></button>
+      <button id="restart-btn" type="button" title="Restart this night (R)">Restart <kbd>R</kbd></button>
+      <button id="sound-btn" type="button" aria-pressed="true" title="Toggle sound (M)">Sound on <kbd>M</kbd></button>
+    </nav>
+  </header>
+
+  <div id="timebar" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+    <div id="timefill"></div>
+  </div>
+  <p id="message" role="status" aria-live="polite">Click a difference in either painting.</p>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="tag">Original</span><span class="panel-note">the market as it was</span></figcaption>
+      <canvas id="canvas-left" width="800" height="600" tabindex="0"
+        aria-label="Original night market painting. Click a difference, or use arrow keys to move the ring and Enter to guess."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="tag tag-twin">Twin</span><span class="panel-note">something changed…</span></figcaption>
+      <canvas id="canvas-right" width="800" height="600" tabindex="0"
+        aria-label="Twin night market painting with hidden differences. Click a difference, or use arrow keys to move the ring and Enter to guess."></canvas>
+    </figure>
+
+    <section id="overlay" role="dialog" aria-modal="false" aria-labelledby="overlay-title">
+      <div id="overlay-card">
+        <p id="overlay-kicker">A spot-the-difference night market</p>
+        <h2 id="overlay-title">Lantern Lane</h2>
+        <p id="overlay-text">Two paintings of the same glowing market — but the twin has been tampered with.
+          Find every difference before the lanterns dim. Wrong guesses cost points and seconds.</p>
+        <ul id="level-list"></ul>
+        <button id="overlay-btn" type="button">Start hunting</button>
+        <p class="keys">Mouse / touch to guess · Arrow keys + <kbd>Enter</kbd> · <kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>M</kbd> sound</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>4 market nights · 5–7 differences each · a find pays 200+ · hint −150 · wrong click −50 and −3s</span>
+    <span id="mistakes">Mistakes 0 · Hints 0</span>
+  </footer>
+  <noscript><p style="text-align:center">Lantern Lane needs JavaScript to light its lanterns.</p></noscript>
+</div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
